@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Mohammad-Ali Abidi, founder of AgxntSix. AI systems that grow revenue, cut costs and give your team its time back. 100+ projects delivered. A peptides company grew from $0 to $350K in three months. Clients save up to 100 hours a week.">
+  <img src="assets/header-light.svg" width="100%" alt="Abidi, founder of AgxntSix. AI systems that grow revenue, cut costs and give your team its time back. 100+ projects delivered. A peptides company grew from $0 to $350K in three months. Clients save up to 100 hours a week.">
 </picture>
 
 I build sales and operations systems for business owners. If leads go cold between calls or your team spends Friday chasing approvals, I connect the tools you already use and train your team to run the workflow. [Tell me where work gets stuck](mailto:abidi@agxntsix.ai).
