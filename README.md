@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Abidi, founder of AgxntSix. AI systems that grow revenue, cut costs and give your team its time back. 100+ projects delivered. A peptides company grew from $0 to $350K in three months. Clients save up to 100 hours a week.">
+  <img src="assets/header-light.svg" width="100%" alt="Abidi, founder of AgxntSix. AI systems that grow revenue, cut costs and give your team its time back. 100+ projects delivered. A brand-new health brand grew from $0 to $300K in under three months and now runs at over $5M a year. Clients save up to 100 hours a week.">
 </picture>
 
 I build sales and operations systems for business owners. If leads go cold between calls or your team spends Friday chasing approvals, I connect the tools you already use and train your team to run the workflow. [Tell me where work gets stuck](mailto:abidi@agxntsix.ai).
@@ -12,7 +12,7 @@ I build sales and operations systems for business owners. If leads go cold betwe
 
 ## Client results
 
-- **Sales** · I connected campaigns, landing pages and follow-up for a peptides company as revenue grew from **$0 to $350K in three months**. At Diesel Group, we moved sales onto a CRM and ran marketing as revenue grew from **$0 to $200K in three months**.
+- **Sales** · I connected campaigns, landing pages and follow-up for a brand-new health brand as revenue grew from **$0 to $300K in under three months**; it now runs at **over $5M a year**. At Diesel Group, we moved sales onto a CRM and ran marketing as revenue grew from **$0 to $200K in three months**.
 - **Time back** · Bizos OS saves partners **up to 100 hours a week** by bringing decisions across their companies into one place. Legacy Point saves **about 60 hours a week** with its brokerage system.
 - **Conversion** · One redesigned popup earned **almost $30K** for Match A Resident.
 - **Funding** · My grant-writing work helped win **about $100K in grants**.
