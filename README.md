@@ -69,6 +69,5 @@ I build sales and operations systems for business owners. If leads go cold betwe
 
 <!-- activity:start -->
 - 2026-12-13 · [Opened an issue in livekit/agents-js](https://github.com/livekit/agents-js/issues/3216)
-- 2026-12-12 · [Opened a pull request in open-gsd/gsd-core](https://github.com/open-gsd/gsd-core/pull/7177)
 - 2026-12-12 · [Opened an issue in open-gsd/gsd-core](https://github.com/open-gsd/gsd-core/issues/7173)
 <!-- activity:end -->
