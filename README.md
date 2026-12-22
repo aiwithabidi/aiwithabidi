@@ -68,5 +68,5 @@ I build sales and operations systems for business owners. If leads go cold betwe
 ## Recent public activity
 
 <!-- activity:start -->
-- 2026-12-17 · [Opened an issue in livekit/agents-js](https://github.com/livekit/agents-js/issues/3255)
+No recent public issues, pull requests, or releases in the event feed.
 <!-- activity:end -->
