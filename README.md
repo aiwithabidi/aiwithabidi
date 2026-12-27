@@ -68,5 +68,5 @@ I build sales and operations systems for business owners. If leads go cold betwe
 ## Recent public activity
 
 <!-- activity:start -->
-- 2026-12-24 · [Opened an issue in UnRefuse-AI/unrefuse-pentest-os](https://github.com/UnRefuse-AI/unrefuse-pentest-os/issues/8)
+No recent public issues, pull requests, or releases in the event feed.
 <!-- activity:end -->
