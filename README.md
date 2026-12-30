@@ -1,14 +1,21 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Abidi, founder of AgxntSix. AI systems that grow revenue, cut costs and give your team its time back. 100+ projects delivered. A brand-new health brand grew from $0 to $300K in under three months and now runs at over $5M a year. Clients save up to 100 hours a week.">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Control Terminal by AgxntSix. Run every location from one screen. AI agents call back, answer leads and check orders, and the owner approves the one thing that needs a person."></picture>
 
-I build sales and operations systems for business owners. If leads go cold between calls or your team spends Friday chasing approvals, I connect the tools you already use and train your team to run the workflow. [Tell me where work gets stuck](mailto:abidi@agxntsix.ai).
+**Control Terminal is the operating system for your business.** It connects the software you already use and shows you what's happening at every location. AI agents handle the calls, chats and follow-up, and you step in only when it matters.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/tokens-dark.svg">
-  <img src="assets/tokens-light.svg" width="100%" alt="AI tokens processed, updated daily">
-</picture>
+- **See it** · Every location, on one screen.
+- **Automate it** · Reports, approvals and follow-up stop waiting on people.
+- **Grow it** · AI agents find leads, answer them and book them.
+- **Own it** · The platform lives on your GitHub and your hosting.
+
+I work as your partner, not another software vendor. **[Tell me what slows your business down](mailto:abidi@agxntsix.ai?subject=Control%20Terminal)**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.svg"><img src="assets/proof-light.svg" width="100%" alt="$100M+ generated with clients. 894B+ AI tokens used. 186K+ commits. 100+ projects."></picture>
+
+## What else I build
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/builds-dark.svg"><img src="assets/builds-light.svg" width="100%" alt="Voice AI, AI agent teams, automations, growth systems, web and mobile apps with wallet cards, and evidence reports."></picture>
+
+I'm also an AI implementation and development partner. I build AI applications for businesses, and for agencies whose clients need one. I also review tech stacks, map out a clear plan and work as a fractional CTO.
 
 ## Client results
 
@@ -28,7 +35,12 @@ I build sales and operations systems for business owners. If leads go cold betwe
 
 **Voice AI** · At Arena District, a bilingual phone agent can bring a broker onto the call and log the handoff in the CRM.
 
-## Tech stack
+**Engineering depth** · The environmental reporting pipeline checks citations before a reviewer signs off. In one CI run, **12,762 tests passed** in the default job and **332** passed in the Postgres contract job.
+
+**Credentials** · Claude Partner Badge and Anthropic certificates. Studied AI at the National University of Singapore. Forward deployed engineer at BRAIN. Lead builder and speaker at AI Hub Colombia.
+
+<details>
+<summary><b>The full tech stack</b></summary>
 
 | Area | Tools I build with |
 | --- | --- |
@@ -39,9 +51,6 @@ I build sales and operations systems for business owners. If leads go cold betwe
 | **Data** | Convex, Postgres, Neon, Supabase, SQLite, MySQL, Firestore, Redis, Elasticsearch, pgvector |
 | **Cloud and delivery** | Google Cloud Run, Cloud Build, Vercel, AWS (S3, EKS), Azure, Cloudflare Workers, Docker, Terraform, GitHub Actions |
 | **Business platforms** | HubSpot, GoHighLevel, Microsoft 365 and SharePoint, Shopify, Stripe, Slack, Make, n8n |
-
-<details>
-<summary>More tools by specialty</summary>
 
 | Specialty | Tools |
 | --- | --- |
@@ -54,10 +63,6 @@ I build sales and operations systems for business owners. If leads go cold betwe
 | **Sales and payments** | PayPal, Authorize.net, RevenueCat, ActiveCampaign, Mailgun, Resend, Google Ads, GA4, Meta Pixel, Mixpanel, Apple Wallet, Google Wallet |
 
 </details>
-
-**Engineering depth** · The environmental reporting pipeline checks citations before a reviewer signs off. In one CI run, **12,762 tests passed** in the default job and **332** passed in the Postgres contract job.
-
-**Credentials** · Claude Partner Badge and Anthropic certificates. Studied AI at the National University of Singapore. Forward deployed engineer at BRAIN. Lead builder and speaker at AI Hub Colombia.
 
 ## Work with me
 
