@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Control Terminal by AgxntSix. Run every location from one screen. AI agents call back, answer leads and check orders, and the owner approves the one thing that needs a person."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Control Terminal by AgxntSix. Run every location from one screen. A business status dashboard shows sales, calls, leads, every location and what needs you."></picture>
 
 **Control Terminal is the operating system for your business.** It connects the software you already use and shows you what's happening at every location. AI agents handle the calls, chats and follow-up, and you step in only when it matters.
 
@@ -9,7 +9,7 @@
 
 I work as your partner, not another software vendor. **[Tell me what slows your business down](mailto:abidi@agxntsix.ai?subject=Control%20Terminal)**
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.svg"><img src="assets/proof-light.svg" width="100%" alt="$100M+ generated with clients. 894B+ AI tokens used. 186K+ commits. 100+ projects."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.svg"><img src="assets/proof-light.svg" width="100%" alt="$100M+ generated with clients. 894B+ AI tokens used. 238K+ commits. 100+ projects."></picture>
 
 ## What else I build
 

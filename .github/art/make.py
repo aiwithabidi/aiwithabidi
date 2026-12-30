@@ -84,7 +84,7 @@ def kern(f, a, b):
 
 @cache
 def layout(text, size, weight, tracking):
-    assert size >= 20 and not set('–—').intersection(text)
+    assert size >= 18 and not set('–—').intersection(text)
     f = font(weight)
     names = [f.getBestCmap()[ord(ch)] for ch in text]
     cursor, placed = 0, []
@@ -208,7 +208,8 @@ def render(stem,svg,tracks,dark,duration):
     out.mkdir(exist_ok=True)
     times=(1.3,2.5,3.24,3.9,4.6,5.5,6.6,8.9,10.8,11.9)
     if duration==HERO_PERIOD:
-        times=(.6,1.7,3.2,CALLS,4.2,PLAY,5.8,TASKS,7.7,APPROVE,9.8,11.6,13.5,13.99)
+        times=(.18,.4,.6,1.35,1.65,2.1,2.45,3.12,3.8,4.3,CALLS,4.8,PLAY,6.4,TASKS,7.7,
+               8.5,APPROVE,9.6,10.3,10.65,11.6,13.5,13.99)
     for t in (None,0,*times,duration):
         def freeze(m):
             name,delay=m.groups()
@@ -258,12 +259,13 @@ def window(s,body,start,stop,period=6,static=True,dx=0,dy=15,duration=.33):
     return s.anim(body,f,period,-start,NORMAL if static else HIDDEN)
 
 HERO_PERIOD = 14
-CALLS, PLAY, TASKS, APPROVE, TODAY = 3.92, 4.76, 6.86, 9.06, 10.94
-PAGES = {'Today':(TODAY,CALLS),'Calls':(CALLS,TASKS),'Tasks':(TASKS,TODAY)}
-NAV = ('Today','Locations','Calls','Leads','Tasks','Automations','Playbooks','Reports')
+CALLS, PLAY, TASKS, APPROVE, STATUS = 4.6, 5.28, 7.26, 8.98, 10.46
+MISSED, ANSWERED, REPLIED, REFUND = .18, 1.52, 2.24, 3.02
+PAGES = {'Status':(STATUS,CALLS),'Calls':(CALLS,TASKS),'Tasks':(TASKS,STATUS)}
+NAV = ('Status','Locations','Calls','Leads','Tasks','Automations','Playbooks','Reports')
 SYMBOLS = {
     'store':'M-10 -3v13h20V-3M-12 -3l3 -7h18l3 7a4 4 0 0 1 -8 0a4 4 0 0 1 -8 0a4 4 0 0 1 -8 0ZM-3 10V4h6v6',
-    'Today':'M-10 -7h20v17h-20ZM-10 -2h20M-5 -10v6M5 -10v6M-5 3h3v3h-3Z',
+    'Status':'M-10 -10h7v7h-7ZM3 -10h7v7H3ZM-10 3h7v7h-7ZM3 3h7v7H3Z',
     'Locations':'M0 11Q-9 2 -9 -2a9 9 0 0 1 18 0Q9 2 0 11ZM-3 -2a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
     'Calls':'M-10 -7Q-10 -10 -8 -10h4l2 6 -3 2Q-3 3 2 5l2 -3 6 2v4Q10 11 6 10Q-8 8 -10 -7Z',
     'Leads':'M-8 -5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM-12 10q0 -6 6 -6h6q5 0 5 6M9 -5v8M5 -1h8',
@@ -289,18 +291,22 @@ def show(s,body,start,end,still=False,dy=0,rise=.2,fall=.15):
     return s.anim(body,frames,HERO_PERIOD,-start,NORMAL if still else HIDDEN)
 
 def page(s,label,body):
-    title=s.text(label,317,240,39,700,track=-40)
+    if label=='Status':
+        title=s.text('Business status',268,240,39,700,track=-40)
+    else:
+        title=s.text(label,300,240,39,700,track=-40)
+        body=at(-17,40,body)
     start=PAGES[label][0]+.06
     enter=[(0,move(y=6,alpha=.75)),(.2,NORMAL),(10,NORMAL),(HERO_PERIOD,move(y=6,alpha=.75))]
     content=s.anim(title+body,enter,HERO_PERIOD,-start,NORMAL)
-    still=NORMAL if label=='Today' else HIDDEN
+    still=NORMAL if label=='Status' else HIDDEN
     switches=[(t+.06,NORMAL if label==name else HIDDEN) for name,(t,_) in PAGES.items()]
     frames=[(0,still),*sorted(switches),(HERO_PERIOD,still)]
     return s.anim(content,frames,HERO_PERIOD,still=still,step=True)
 
 def masthead(s):
     tx=s.text
-    body=path('M891 8H1160Q1192 8 1192 40V720Q1192 752 1160 752H553Z','url(#brick)')
+    body=path('M891 8H1160Q1192 8 1192 40V810Q1192 842 1160 842H553Z','url(#brick)')
     body+=tx('Control Terminal',32,87,86,750,track=-45)
     body+=rect(687,74,13,13,s.accent)
     body+=tx('Run every location from one screen.',37,140,37,550,s.mute,-39)
@@ -309,29 +315,30 @@ def masthead(s):
 
 def navigation(s):
     tx=s.text
-    body=symbol('store',72,227,s.fg)+tx('All locations',98,235,22,650)
-    body+=symbol('down',238,228,s.mute,.87)
-    body+=line('M55 274H250',s.edge,1)
+    body=symbol('store',65,227,s.fg)+tx('All locations',87,234,20,650)
+    body+=symbol('down',214,228,s.mute,.8)
+    body+=line('M52 274H220',s.edge,1)
     for i,name in enumerate(NAV):
-        y=310+52*i
+        y=318+54*i
         if name in PAGES:
             start,end=PAGES[name]
             shade='#403A2A' if s.dark else '#F1DFD9'
-            body+=show(s,rect(47,y-22,210,44,s.tint,10),start-.24,start+.09,rise=.1,fall=.08)
-            body+=show(s,rect(47,y-22,210,44,shade,10),start,end+.1,i==0,rise=.13,fall=.11)
-            body+=show(s,rect(47,y-11,4,22,s.accent,2),start,end+.1,i==0,rise=.13,fall=.11)
-        body+=symbol(name,72,y,s.fg)+tx(name,98,y+7,21,550)
+            body+=show(s,rect(45,y-22,182,44,s.tint,10),start-.24,start+.09,rise=.1,fall=.08)
+            body+=show(s,rect(45,y-22,182,44,shade,10),start,end+.1,i==0,rise=.13,fall=.11)
+            body+=show(s,rect(45,y-11,4,22,s.accent,2),start,end+.1,i==0,rise=.13,fall=.11)
+        body+=symbol(name,66,y,s.fg)+tx(name,89,y+7,20,550)
         if name=='Tasks':
-            body+=show(s,disk(236,y,5,s.accent),2.56,APPROVE+.15,True)
-    return body
+            body+=show(s,disk(207,y,5,s.accent),REFUND,APPROVE+.15,True)
+    body+=line('M52 747H220',s.edge,1)
+    return body+tx('Sample data',55,788,18,550,s.mute)
 
 def console(s):
-    body=shadow(32,178,1136,546,23,19)
-    body+=rect(32,178,1136,546,s.paper,23)
-    body+=path('M55 178H274V724H55Q32 724 32 701V201Q32 178 55 178Z',
+    body=shadow(32,178,1136,636,23,19)
+    body+=rect(32,178,1136,636,s.paper,23)
+    body+=path('M55 178H240V814H55Q32 814 32 791V201Q32 178 55 178Z',
                '#242322' if s.dark else '#F4F0EC')
-    body+=line('M274 179V723M274 274H1167',s.edge,1.25)
-    body+=rect(32,178,1136,546,'none',23,'#56514D' if s.dark else '#D8CFC7',1.5)
+    body+=line('M240 179V813M240 274H1167',s.edge,1.25)
+    body+=rect(32,178,1136,636,'none',23,'#56514D' if s.dark else '#D8CFC7',1.5)
     body+=navigation(s)
     for i,h in enumerate((10,19,29,17,23,12)):
         bar=rect(-1.8,-h/2,3.6,h,s.accent,1.8)
@@ -344,46 +351,116 @@ def console(s):
 def channel(s,key,x,y):
     return rect(x-26,y-26,52,52,s.tint,15)+at(x,y,icon(key,s.fg),.9)
 
-def inbox_row(s,i,key,location,event,progress,outcome):
-    y=365+i*94
-    start=-.64+i*.48
-    stop=13.29+i*.285
-    body=channel(s,key,345,y)+s.text(location,389,y+8,25,650)
-    body+=s.text(event,589,y+8,23,550,s.mute)+symbol('next',1113,y,s.mute)
-    if i<2:
-        body+=line(f'M319 {y+47}H1123',s.edge,1)
-    action=spark(814,y,s.accent,.94)+s.text(progress,840,y+8,23,550,limit=259)
-    for j in range(3):
-        dot=disk(0,0,2.3,s.accent)
-        hop=[(0,NORMAL),(.21,move(y=-5)),(.42,NORMAL),(1.4,NORMAL)]
-        pos=849+layout(progress,23,550,-29)[1]+j*8
-        action+=at(pos,y+6,s.anim(dot,hop,1.4,-.14*j))
-    done=(symbol('clock',814,y,s.accent) if i==2 else tick(814,y,s.accent))
-    done+=s.text(outcome,840,y+8,23,550,limit=255)
-    change=(2.02,2.32,2.62)[i]
-    body+=show(s,action,start+.28,change,False,5,.23,.12)
-    body+=show(s,done,change,7.5,True,5)
-    final='Fee refunded' if i==2 else outcome
-    body+=show(s,tick(814,y,s.accent)+s.text(final,840,y+8,23,550),8,stop,fall=.24)
-    return show(s,body,start,stop,True,12,.34,.28)
+def alternate(s,base,changed,start,end):
+    still_changed=start<=REFUND<end
+    def layer(content,first,second,still):
+        frames=[(0,first),(start,second),(end,first),(HERO_PERIOD,first)]
+        return s.anim(content,frames,HERO_PERIOD,still=still,step=True)
+    return (layer(base,NORMAL,HIDDEN,HIDDEN if still_changed else NORMAL)
+            +layer(changed,HIDDEN,NORMAL,NORMAL if still_changed else HIDDEN))
 
-def inbox(s):
-    tx=s.text
-    body=''.join(tx(label,x,310,20,550,s.mute) for label,x in
-                 [('Location',319),('Activity',589),('AI agent',803)])
-    items=[('phone','Midtown','Missed call','Calling back','Visit booked'),
-           ('chat','Riverside','New lead','Replying','Lead saved'),
-           ('order','Uptown','Late order','Checking order','Needs approval')]
-    for i,item in enumerate(items):
-        body+=inbox_row(s,i,*item)
-    review=rect(318,612,806,80,'#363125' if s.dark else '#F6EDE9',15)
-    review+=symbol('Tasks',353,652,s.accent,1.2)+tx('Refund the delivery fee?',385,661,26,650)
-    review+=tx('Review task',1052,660,22,650,s.accent,align='end')+symbol('arrow',1081,652,s.accent)
-    body+=show(s,review,2.58,6,True,10,.34)
-    clear=rect(318,612,806,80,s.tint,15)+disk(355,652,17,s.accent)+tick(355,652,s.paper,.9)
-    clear+=tx('Everything handled',389,661,26,650)
-    body+=show(s,clear,TODAY+.18,13.2,dy=7,fall=.29)
-    return page(s,'Today',body)
+def panel(s,x,y,w,h):
+    return rect(x,y,w,h,'#242321' if s.dark else '#FFFFFF',16,s.edge,1.2)
+
+def summaries(s):
+    body=''
+    for i,(label,key) in enumerate([('Sales','Reports'),('Calls','Calls'),('Leads','Leads'),('Needs you','Tasks')]):
+        x=268+i*222
+        surface=panel(s,x,298,206,132)
+        start=MISSED+.08*i
+        frames=[(0,NORMAL),(start,move(alpha=.55)),(start+.42,NORMAL),(HERO_PERIOD,NORMAL)]
+        body+=s.anim(surface,frames,HERO_PERIOD,still=NORMAL)
+        def metric(value,note,attention=False):
+            c=s.accent if attention else s.fg
+            return (s.text(value,x+18,380,36,700,c,-38,limit=170)
+                    +s.text(note,x+18,408,18.5,550,s.mute,limit=170))
+        mark=symbol(key,x+176,324,s.mute,.93)
+        if label=='Sales':
+            data=metric('On track','Ahead of last week')
+        elif label=='Calls':
+            data=alternate(s,metric('38 of 38','All answered'),metric('37 of 38','Midtown missed call'),
+                           MISSED,ANSWERED)
+        elif label=='Leads':
+            data=alternate(s,metric('12 new','All replied to'),metric('12 new','1 reply pending'),
+                           MISSED,REPLIED)
+        else:
+            alert=rect(x,298,206,132,'#352F21' if s.dark else '#FBF0EB',16,s.accent,1.3)
+            mark=alternate(s,mark,symbol('clock',x+176,324,s.accent,.93),REFUND,APPROVE)
+            data=alternate(s,metric('0','Nothing waiting'),alert+metric('1','Refund approval',True),
+                           REFUND,APPROVE)
+        if label in ('Calls','Leads'):
+            finish=ANSWERED if label=='Calls' else REPLIED
+            rim=rect(x,298,206,132,'none',16,s.accent,1.5)
+            body+=show(s,rim,finish-.28,finish+.48,rise=.26,fall=.46)
+        data+=s.text(label,x+18,331,20,550)+mark
+        frames=[(0,NORMAL),(start,move(y=3,alpha=.84)),(start+.42,NORMAL),(HERO_PERIOD,NORMAL)]
+        body+=s.anim(data,frames,HERO_PERIOD,still=NORMAL)
+    return body
+
+def work_bar(s,y,done,finish):
+    def count(value):
+        return s.text(f'{value} of 10 done',575,y+6,19,550,s.mute,limit=112)
+    body=alternate(s,count(done+1),count(done),MISSED,finish) if finish else count(done)
+    for j in range(10):
+        x=410+j*15
+        body+=rect(x,y-8,11,16,s.edge,2.5)
+        start=.22+j*.065
+        if j<done:
+            dim=(0,0,.78,1,0,.48)
+            frames=[(0,NORMAL),(MISSED,dim),(start,dim),(start+.24,NORMAL),(HERO_PERIOD,NORMAL)]
+            still=NORMAL
+        elif j==done and finish:
+            dim=(0,0,.5,1,0,.48)
+            half=(0,0,.5,1,0,1)
+            frames=[(0,NORMAL),(MISSED,dim),(start,dim),(start+.24,half),
+                    (finish-.34,half),(finish,NORMAL),(HERO_PERIOD,NORMAL)]
+            still=half if finish>REFUND else NORMAL
+        else:
+            continue
+        fill=s.anim(rect(0,-8,11,16,s.accent,2.5),frames,HERO_PERIOD,still=still)
+        body+=at(x,y,fill)
+    return body
+
+def badge(s,y,label):
+    alert=label=='Needs you'
+    color=s.accent if alert else s.fg
+    bg=('#473D23' if s.dark else '#F6E3DD') if alert else s.tint
+    width=layout(label,18,550,-24)[1]+26
+    return (rect(822-width,y-17,width,34,bg,17)
+            +s.text(label,822-width/2,y+6,18,550,color,-24,'mid'))
+
+def locations(s):
+    body=panel(s,268,448,576,340)+s.text('Locations',290,490,26,650)
+    body+=s.text("Today's work",822,489,18,550,s.mute,align='end')
+    rows=[('Midtown',8,ANSWERED),('Riverside',6,REPLIED),('Uptown',8,APPROVE),('Lakeside',10,None)]
+    for i,(name,done,finish) in enumerate(rows):
+        y=549+68*i
+        body+=line(f'M290 {y-34}H822',s.edge,1)
+        body+=s.text(name,290,y+7,22,650,limit=106)+work_bar(s,y,done,finish)
+        good=badge(s,y,'On track')
+        if name=='Midtown':
+            body+=alternate(s,good,badge(s,y,'In progress'),MISSED,ANSWERED)
+        elif name=='Riverside':
+            body+=badge(s,y,'In progress')
+        elif name=='Uptown':
+            body+=alternate(s,good,badge(s,y,'Needs you'),REFUND,APPROVE)
+        else:
+            body+=good
+    return body
+
+def coming_up(s):
+    body=panel(s,860,448,280,340)+s.text('Coming up',882,490,26,650)
+    body+=symbol('clock',1106,481,s.mute)+line('M882 515H1118',s.edge,1)
+    body+=line('M893 551V723',s.edge,1.5)
+    for i,(event,date) in enumerate([('Payroll review','Fri'),('New hire starts','Mon'),('Lease renewal','Jan 15')]):
+        y=551+i*86
+        body+=disk(893,y,6,s.edge)+disk(893,y,3.5,s.mute)
+        body+=s.text(date,916,y+6,18,550,s.mute)
+        body+=s.text(event,916,y+34,22,650,limit=200)
+    return body
+
+def dashboard(s):
+    return page(s,'Status',summaries(s)+locations(s)+coming_up(s))
 
 def pressed(s,button,x,y,t):
     frames=[(0,NORMAL),(t-.12,NORMAL),(t,move(scale=.94)),(t+.12,NORMAL),(HERO_PERIOD,NORMAL)]
@@ -398,14 +475,14 @@ def calls(s):
     play=path('M-6 -11L11 0L-6 11Z',s.paper,s.paper,1.8)
     pause=rect(-7,-9,5,18,s.paper,1)+rect(3,-9,5,18,s.paper,1)
     control=disk(0,0,27,s.accent)+show(s,play,3,PLAY+.04,fall=.06)
-    control+=show(s,pause,PLAY+.04,7.3,rise=.06)
+    control+=show(s,pause,PLAY+.04,7.6,rise=.06)
     body+=pressed(s,control,370,470,PLAY)
     for i in range(84):
         h=7+50*abs(sin(i*.47)*sin(.12*i+.32)*sin(1.37*i+.54))
         bar=rect(431+i*8,470-h/2,4.5,h,s.mute,2.25)
         body+=group(bar,attrs=' opacity=".38"')
         color=rect(431+i*8,470-h/2,4.5,h,s.accent,2.25)
-        body+=show(s,color,PLAY+.04+i*.024,7.6,rise=.06)
+        body+=show(s,color,PLAY+.04+i*.021,7.6,rise=.06)
     body+=tx('Transcript',320,589,22,550,s.mute)
     body+=spark(332,635,s.accent)+tx('AI agent',358,644,24,650)
     body+=tx('“You’re booked for tomorrow at 10.”',482,644,28,550,limit=640)
@@ -434,7 +511,7 @@ def pointer(s):
     arrow='M0 0L9 33L15 22L23 36L30 32L22 19L35 18Z'
     ink,fill=(INK,SNOW) if s.dark else (SNOW,INK)
     cursor=at(0,2,path(arrow,INK,INK,3,attrs=' opacity=".27"'))+path(arrow,fill,ink,2.4)
-    frames=[(0,move(525,388))]
+    frames=[(0,move(552,475))]
     def travel(t,x,y,bend=0,arc=0):
         t0,(x0,y0,*_)=frames[-1]
         for j in range(1,13):
@@ -445,29 +522,29 @@ def pointer(s):
     def click(t,x,y,bend=-9,arc=0):
         travel(t-.15,x,y,bend,arc)
         frames.extend([(t-.09,move(x,y)),(t,move(x,y,.81)),(t+.12,move(x,y))])
-    travel(1.25,545,445,9)
-    travel(2.56,532,496,-5)
-    travel(3.1,516,495,4)
-    click(CALLS,171,416,21)
-    click(PLAY,381,481,7)
-    travel(5.65,528,540,20)
-    click(TASKS,197,514,5)
-    travel(7.86,692,578,47)
-    travel(8.38,1010,581,-7)
-    click(APPROVE,1103,658,-14,30)
-    travel(9.85,936,573,-27,42)
-    travel(10.42,274,568,12)
-    click(TODAY,201,316,9,17)
-    travel(11.74,516,316,1)
-    travel(12.93,545,443,3)
-    travel(HERO_PERIOD,525,388,3)
+    travel(1.42,607,471,4)
+    travel(2.84,625,475,-4)
+    travel(3.86,589,472,2)
+    click(CALLS,163,429,-16)
+    click(PLAY,364,521,7)
+    travel(6.1,511,580,20)
+    click(TASKS,178,535,5)
+    travel(7.86,675,618,67)
+    travel(8.34,993,621,-7)
+    click(APPROVE,1086,698,-14,30)
+    travel(9.63,919,613,-27,42)
+    travel(10,257,608,12)
+    click(STATUS,169,321,9,17)
+    travel(11.22,240,468,17,-28)
+    travel(12.14,471,473,-40)
+    travel(HERO_PERIOD,552,475,3)
     return s.anim(at(0,0,cursor,.93),frames,HERO_PERIOD,still=HIDDEN,linear=True)
 
 def hero(s):
     s.period=HERO_PERIOD
-    body=masthead(s)+console(s)+inbox(s)+calls(s)+tasks(s)+pointer(s)
-    s.save('hero',760,'Control Terminal. Run every location from one screen.',
-           'AI agents return a missed call in Midtown and book a visit, reply to a Riverside lead and check a late Uptown order. The owner approves a delivery fee refund. Everything is handled.',body)
+    body=masthead(s)+console(s)+dashboard(s)+calls(s)+tasks(s)+pointer(s)
+    s.save('hero',850,'Control Terminal. Run every location from one screen.',
+           'Business status across four locations. AI agents return a missed call in Midtown and book a visit, reply to a Riverside lead and check a late Uptown order. The owner approves a delivery fee refund. Everything is handled.',body)
 
 def number(s,words,x,y,size,c,delay):
     placed,_,scale=layout(words,size,750,-44)
@@ -504,11 +581,11 @@ def proof(s):
     body+=activity(s)
     body+=number(s,'894B+',769,141,123,s.fg,1.62)
     body+=s.text('AI tokens used',777,195,38,550,s.mute,-39)
-    body+=number(s,'186K+',667,322,89,s.fg,3.12)
+    body+=number(s,'238K+',667,322,89,s.fg,3.12)
     body+=s.text('commits',673,373,35,550,s.mute,-38)
     body+=number(s,'100+',959,322,89,s.fg,4.55)
     body+=s.text('projects',966,373,35,550,s.mute,-38)
-    s.save('proof',420,'$100M+ generated with clients','894B+ AI tokens used, 186K+ commits, 100+ projects',body)
+    s.save('proof',420,'$100M+ generated with clients','894B+ AI tokens used, 238K+ commits, 100+ projects',body)
 
 def voice(s):
     body=shadow(-153,-69,306,138,31)
